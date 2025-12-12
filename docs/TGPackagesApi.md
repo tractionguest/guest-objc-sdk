@@ -5,7 +5,7 @@ All URIs are relative to *https://us.tractionguest.com/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createPackage**](TGPackagesApi.md#createpackage) | **POST** /packages | Create package
-[**deletePackage**](TGPackagesApi.md#deletepackage) | **DELETE** /packages/{package_id} | 
+[**deletePackage**](TGPackagesApi.md#deletepackage) | **DELETE** /packages/{package_id} | Delete Package
 [**getPackage**](TGPackagesApi.md#getpackage) | **GET** /packages/{package_id} | Get Package
 [**getPackages**](TGPackagesApi.md#getpackages) | **GET** /packages | Get packages
 [**updatePackage**](TGPackagesApi.md#updatepackage) | **PUT** /packages/{package_id} | Update Package
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
         completionHandler: (void (^)(NSError* error)) handler;
 ```
 
-
+Delete Package
 
 Delete a pacakge
 
@@ -84,6 +84,7 @@ NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency
 
 TGPackagesApi*apiInstance = [[TGPackagesApi alloc] init];
 
+// Delete Package
 [apiInstance deletePackageWithPackageId:packageId
               idempotencyKey:idempotencyKey
           completionHandler: ^(NSError* error) {

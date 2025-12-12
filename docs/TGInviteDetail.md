@@ -22,6 +22,9 @@ Name | Type | Description | Notes
 **company** | **NSString*** |  | [optional] 
 **checkedIn** | **NSNumber*** |  | [optional] 
 **groupVisit** | [**TGGroupVisit***](TGGroupVisit.md) |  | [optional] 
+**licensePlate** | **NSString*** |  | [optional] 
+**assignedStall** | [**TGAssignedStall***](TGAssignedStall.md) |  | [optional] 
+**createdBy** | [**TGCreatedByUser***](TGCreatedByUser.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
