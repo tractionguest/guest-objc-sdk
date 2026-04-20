@@ -208,6 +208,8 @@ NSInteger kTGSigninsApiMissingParamErrorCode = 234513;
 ///
 ///  @param include A list of comma-separated related models to include (optional)
 ///
+///  @param includeAnonymized Set this flag to `true` to include anonymized signins in the response (optional)
+///
 ///  @returns TGPaginatedSigninsList*
 ///
 -(NSURLSessionTask*) getSigninsWithLocationIds: (NSString*) locationIds
@@ -221,6 +223,7 @@ NSInteger kTGSigninsApiMissingParamErrorCode = 234513;
     offset: (NSNumber*) offset
     querySort: (NSString*) querySort
     include: (NSString*) include
+    includeAnonymized: (NSNumber*) includeAnonymized
     completionHandler: (void (^)(TGPaginatedSigninsList* output, NSError* error)) handler {
     NSMutableString* resourcePath = [NSMutableString stringWithFormat:@"/signins"];
 
@@ -259,6 +262,9 @@ NSInteger kTGSigninsApiMissingParamErrorCode = 234513;
     }
     if (include != nil) {
         queryParams[@"include"] = include;
+    }
+    if (includeAnonymized != nil) {
+        queryParams[@"include_anonymized"] = [includeAnonymized isEqual:@(YES)] ? @"true" : @"false";
     }
     NSMutableDictionary* headerParams = [NSMutableDictionary dictionaryWithDictionary:self.apiClient.configuration.defaultHeaders];
     [headerParams addEntriesFromDictionary:self.defaultHeaders];
@@ -305,7 +311,7 @@ NSInteger kTGSigninsApiMissingParamErrorCode = 234513;
 /// Update, acknowledge, or `Signout` a `Signin`
 ///  @param signinId  
 ///
-///  @param signinUpdateParams The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`.  `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible. 
+///  @param signinUpdateParams The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`. `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible. 
 ///
 ///  @param idempotencyKey An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 ///
