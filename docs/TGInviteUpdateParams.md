@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **notificationTriggers** | [**NSArray&lt;TGNotificationTriggerCreateParams&gt;***](TGNotificationTriggerCreateParams.md) |  | [optional] 
 **firstName** | **NSString*** |  | [optional] 
 **emailTemplateId** | **NSNumber*** |  | [optional] 
+**flexValues** | [**NSArray&lt;TGFlexValue&gt;***](TGFlexValue.md) |  | [optional] 
 **customFields** | [**NSArray&lt;TGCustomField&gt;***](TGCustomField.md) |  | [optional] 
 **hostIds** | **NSArray&lt;NSNumber*&gt;*** |  | [optional] 
 **title** | **NSString*** |  | [optional] 
@@ -18,6 +19,8 @@ Name | Type | Description | Notes
 **email** | **NSString*** |  | [optional] 
 **company** | **NSString*** |  | [optional] 
 **groupVisitId** | **NSNumber*** |  | [optional] 
+**licensePlate** | **NSString*** |  | [optional] 
+**parkingStall** | [**TGInviteCreateParamsParkingStall***](TGInviteCreateParamsParkingStall.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

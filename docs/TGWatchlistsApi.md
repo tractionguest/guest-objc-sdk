@@ -27,7 +27,7 @@ Create a new `Watchlist` record. Please note, every action taken against this en
 TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
-TGWatchlistCreateParams* watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // The new `Watchlist` to create
+TGWatchlistCreateParams* watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // The new `Watchlist` to create
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
@@ -198,7 +198,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 NSNumber* limit = @56; // Limits the results to a specified number, defaults to 50 (optional)
 NSNumber* offset = @56; // Offsets the results to a specified number, defaults to 0 (optional)
 NSString* query = @"query_example"; // Query the results by `first_name`, `last_name`, `email`, `colour`, and `notes` all at once. (optional)
-NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange` (optional)
+NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe` (optional)
 NSString* include = @"include_example"; // A list of comma-separated related models to include (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
@@ -226,7 +226,7 @@ Name | Type | Description  | Notes
  **limit** | **NSNumber***| Limits the results to a specified number, defaults to 50 | [optional] 
  **offset** | **NSNumber***| Offsets the results to a specified number, defaults to 0 | [optional] 
  **query** | **NSString***| Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. | [optional] 
- **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; | [optional] 
+ **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; | [optional] 
  **include** | **NSString***| A list of comma-separated related models to include | [optional] 
 
 ### Return type
@@ -262,7 +262,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
 NSString* watchlistId = @"watchlistId_example"; // 
-TGWatchlistCreateParams* watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // The watchlist record attributes to update
+TGWatchlistCreateParams* watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // The watchlist record attributes to update
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];

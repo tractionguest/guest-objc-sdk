@@ -21,7 +21,10 @@ Name | Type | Description | Notes
 **createdAt** | **NSDate*** |  | [optional] 
 **company** | **NSString*** |  | [optional] 
 **checkedIn** | **NSNumber*** |  | [optional] 
+**status** | **NSString*** | &#39;registered&#39; once the guest completed the registration portal form, otherwise &#39;invited&#39;. | [optional] 
 **groupVisit** | [**TGGroupVisit***](TGGroupVisit.md) |  | [optional] 
+**licensePlate** | **NSString*** |  | [optional] 
+**assignedStall** | [**TGAssignedStall***](TGAssignedStall.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
