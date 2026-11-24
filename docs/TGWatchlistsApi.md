@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**deleteWatchlist**](TGWatchlistsApi.md#deletewatchlist) | **DELETE** /watchlists/{watchlist_id} | Deletes a Watchlist
 [**getWatchlist**](TGWatchlistsApi.md#getwatchlist) | **GET** /watchlists/{watchlist_id} | Get a Watchlist
 [**getWatchlists**](TGWatchlistsApi.md#getwatchlists) | **GET** /watchlists | List all Watchlists
+[**importWatchlists**](TGWatchlistsApi.md#importwatchlists) | **POST** /watchlists/import | Import Watchlists from a CSV
 [**updateWatchlist**](TGWatchlistsApi.md#updatewatchlist) | **PUT** /watchlists/{watchlist_id} | Update a Watchlist
 
 
@@ -27,7 +28,7 @@ Create a new `Watchlist` record. Please note, every action taken against this en
 TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
-TGWatchlistCreateParams* watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // The new `Watchlist` to create
+TGWatchlistCreateParams* watchlistCreateParams = {"colour":"GREEN","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // The new `Watchlist` to create
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
@@ -198,7 +199,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 NSNumber* limit = @56; // Limits the results to a specified number, defaults to 50 (optional)
 NSNumber* offset = @56; // Offsets the results to a specified number, defaults to 0 (optional)
 NSString* query = @"query_example"; // Query the results by `first_name`, `last_name`, `email`, `colour`, and `notes` all at once. (optional)
-NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange` (optional)
+NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe` (optional)
 NSString* include = @"include_example"; // A list of comma-separated related models to include (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
@@ -226,7 +227,7 @@ Name | Type | Description  | Notes
  **limit** | **NSNumber***| Limits the results to a specified number, defaults to 50 | [optional] 
  **offset** | **NSNumber***| Offsets the results to a specified number, defaults to 0 | [optional] 
  **query** | **NSString***| Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. | [optional] 
- **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; | [optional] 
+ **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; | [optional] 
  **include** | **NSString***| A list of comma-separated related models to include | [optional] 
 
 ### Return type
@@ -240,6 +241,62 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **importWatchlists**
+```objc
+-(NSURLSessionTask*) importWatchlistsWithWatchlistImportParams: (TGWatchlistImportParams*) watchlistImportParams
+    idempotencyKey: (NSString*) idempotencyKey
+        completionHandler: (void (^)(TGBatchJob* output, NSError* error)) handler;
+```
+
+Import Watchlists from a CSV
+
+Creates a batch of `Watchlist` records from a CSV in an async queue. The CSV is validated before anything is queued, and the number of rows is capped by the account's watchlist CSV upload limit. Please note, every action taken against this endpoint is recorded in the audit log.
+
+### Example 
+```objc
+TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
+
+
+TGWatchlistImportParams* watchlistImportParams = {"csv_data":"first_name,last_name,email,colour,notes\nJane,Doe,jane.doe@example.com,RED,Do not admit\nJohn,Smith,,GREEN,"}; // The CSV of `Watchlist` records to import
+NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
+
+TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
+
+// Import Watchlists from a CSV
+[apiInstance importWatchlistsWithWatchlistImportParams:watchlistImportParams
+              idempotencyKey:idempotencyKey
+          completionHandler: ^(TGBatchJob* output, NSError* error) {
+                        if (output) {
+                            NSLog(@"%@", output);
+                        }
+                        if (error) {
+                            NSLog(@"Error calling TGWatchlistsApi->importWatchlists: %@", error);
+                        }
+                    }];
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **watchlistImportParams** | [**TGWatchlistImportParams***](TGWatchlistImportParams.md)| The CSV of &#x60;Watchlist&#x60; records to import | 
+ **idempotencyKey** | **NSString***| An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored | [optional] 
+
+### Return type
+
+[**TGBatchJob***](TGBatchJob.md)
+
+### Authorization
+
+[TractionGuestAuth](../README.md#TractionGuestAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -262,7 +319,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
 NSString* watchlistId = @"watchlistId_example"; // 
-TGWatchlistCreateParams* watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"base 64 encoded image","driver_license":"some text"}; // The watchlist record attributes to update
+TGWatchlistCreateParams* watchlistCreateParams = {"colour":"YELLOW","email":"some text","first_name":"some text","last_name":"some text","notes":"some text","aliases":["some text","some text"],"base64_image":"aGVsbG8=","driver_license":"some text"}; // The watchlist record attributes to update
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGWatchlistsApi*apiInstance = [[TGWatchlistsApi alloc] init];
