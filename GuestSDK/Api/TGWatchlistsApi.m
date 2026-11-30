@@ -281,7 +281,7 @@ NSInteger kTGWatchlistsApiMissingParamErrorCode = 234513;
 ///
 ///  @param query Query the results by `first_name`, `last_name`, `email`, `colour`, and `notes` all at once. (optional)
 ///
-///  @param withColours A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange` (optional)
+///  @param withColours A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe` (optional)
 ///
 ///  @param include A list of comma-separated related models to include (optional)
 ///

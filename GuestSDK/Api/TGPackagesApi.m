@@ -109,7 +109,7 @@ NSInteger kTGPackagesApiMissingParamErrorCode = 234513;
 }
 
 ///
-/// 
+/// Delete Package
 /// Delete a pacakge
 ///  @param packageId  
 ///

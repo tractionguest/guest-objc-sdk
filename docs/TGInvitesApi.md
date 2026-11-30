@@ -83,7 +83,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
 NSString* locationId = @"locationId_example"; // 
-TGInviteCreateParams* inviteCreateParams = {"company":"some text","email":"some text","end_date":"2020-07-17T01:59:59.999Z","last_name":"some text","start_date":"2020-07-17T01:59:59.999Z","title":"some text","watchlist_colour":"ORANGE","host_ids":[96,2],"custom_fields":[{"format":"string","field_name":"some text","field_value":"some text"},{"format":"string","field_name":"some text","field_value":"some text"}],"email_template_id":53,"mobile_number":"some text","first_name":"some text","notification_triggers":[{"offset_direction":"BEFORE","offset_unit":"days","offset_amount":34,"offset_origin":"START","email_template_id":63,"notification_groups":["some text","some text"]},{"offset_direction":"AFTER","offset_unit":"hours","offset_amount":12,"offset_origin":"END","email_template_id":2,"notification_groups":["some text","some text"]}]}; // 
+TGInviteCreateParams* inviteCreateParams = {"company":"some text","email":"some text","end_date":"2020-07-17T01:59:59.999Z","last_name":"some text","start_date":"2020-07-17T01:59:59.999Z","title":"some text","watchlist_colour":"ORANGE","host_ids":[96,2],"flex_values":[{"flex_definition_id":1,"raw_value":"Canada","label":"Country"},{"flex_definition_id":2,"raw_value":"English","label":"Language"}],"email_template_id":53,"mobile_number":"some text","first_name":"some text","license_plate":"some text","notification_triggers":[{"offset_direction":"BEFORE","offset_unit":"days","offset_amount":34,"offset_origin":"START","email_template_id":63,"notification_groups":["some text","some text"]},{"offset_direction":"AFTER","offset_unit":"hours","offset_amount":12,"offset_origin":"END","email_template_id":2,"notification_groups":["some text","some text"]}],"parking_stall":{"stall_number":66,"parking_lot_id":321,"parking_stall_id":332}}; // 
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGInvitesApi*apiInstance = [[TGInvitesApi alloc] init];
@@ -251,7 +251,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
 NSString* inviteId = @"inviteId_example"; // 
-NSString* include = @"include_example"; // A list of comma-separated related models to include (optional)
+NSString* include = @"include_example"; // A list of comma-separated related models to include i.e., 'assigned_stall' (optional)
 
 TGInvitesApi*apiInstance = [[TGInvitesApi alloc] init];
 
@@ -273,7 +273,7 @@ TGInvitesApi*apiInstance = [[TGInvitesApi alloc] init];
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inviteId** | **NSString***|  | 
- **include** | **NSString***| A list of comma-separated related models to include | [optional] 
+ **include** | **NSString***| A list of comma-separated related models to include i.e., &#39;assigned_stall&#39; | [optional] 
 
 ### Return type
 
@@ -319,12 +319,12 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 NSNumber* limit = @56; // Limits the results to a specified number, defaults to 50 (optional)
 NSNumber* offset = @56; // Offsets the results to a specified number, defaults to 0 (optional)
 NSString* query = @"query_example"; // Filters by `first_name`, `last_name`, `company`, and `email` (optional)
-NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange` (optional)
+NSString* withColours = @"withColours_example"; // A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe` (optional)
 NSString* locationIds = @"locationIds_example"; // A comma separated list of Location IDs (optional)
 NSString* sortBy = @"sortBy_example"; // Sorts by the field name and direction provided where the pattern is `FIELD_NAME_DIRECTION` (optional)
 NSDate* startsBefore = @"2013-10-20T19:20:30+01:00"; // Filters results to all those *before* the provided datetime (optional)
 NSDate* startsAfter = @"2013-10-20T19:20:30+01:00"; // Filters results to all those *after* the provided datetime (optional)
-NSString* include = @"include_example"; // A list of comma-separated related models to include (optional)
+NSString* include = @"include_example"; // A list of comma-separated related models to include i.e., 'assigned_stall' (optional)
 NSNumber* isApproved = @56; // True to return approved and auto approved invites, False to return pending and rejected invites (optional)
 NSDate* activeAfter = @"2013-10-20T19:20:30+01:00"; // Checks that an invite hasn't yet started, or has started and is still active after a specified time (optional)
 NSDate* activeBefore = @"2013-10-20T19:20:30+01:00"; // Checks that an invite hasn't ended before a specified time (optional)
@@ -361,12 +361,12 @@ Name | Type | Description  | Notes
  **limit** | **NSNumber***| Limits the results to a specified number, defaults to 50 | [optional] 
  **offset** | **NSNumber***| Offsets the results to a specified number, defaults to 0 | [optional] 
  **query** | **NSString***| Filters by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;company&#x60;, and &#x60;email&#x60; | [optional] 
- **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; | [optional] 
+ **withColours** | **NSString***| A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; | [optional] 
  **locationIds** | **NSString***| A comma separated list of Location IDs | [optional] 
  **sortBy** | **NSString***| Sorts by the field name and direction provided where the pattern is &#x60;FIELD_NAME_DIRECTION&#x60; | [optional] 
  **startsBefore** | **NSDate***| Filters results to all those *before* the provided datetime | [optional] 
  **startsAfter** | **NSDate***| Filters results to all those *after* the provided datetime | [optional] 
- **include** | **NSString***| A list of comma-separated related models to include | [optional] 
+ **include** | **NSString***| A list of comma-separated related models to include i.e., &#39;assigned_stall&#39; | [optional] 
  **isApproved** | **NSNumber***| True to return approved and auto approved invites, False to return pending and rejected invites | [optional] 
  **activeAfter** | **NSDate***| Checks that an invite hasn&#39;t yet started, or has started and is still active after a specified time | [optional] 
  **activeBefore** | **NSDate***| Checks that an invite hasn&#39;t ended before a specified time | [optional] 
@@ -404,7 +404,7 @@ TGDefaultConfiguration *apiConfig = [TGDefaultConfiguration sharedConfig];
 
 
 NSString* inviteId = @"inviteId_example"; // 
-TGInviteUpdateParams* inviteUpdateParams = {"checked_in":true,"on_premise":true,"sent_email":"some text","user_id":45,"device_configuration_id":14}; // Updated `Invite` information.
+TGInviteUpdateParams* inviteUpdateParams = {"on_premise":true,"user_id":45,"license_plate":"some text","flex_values":[{"flex_definition_id":1,"raw_value":"Canada","label":"Country"},{"flex_definition_id":2,"raw_value":"English","label":"Language"}]}; // Updated `Invite` information.
 NSString* idempotencyKey = @"idempotencyKey_example"; // An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 TGInvitesApi*apiInstance = [[TGInvitesApi alloc] init];
